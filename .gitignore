@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.DS_Store
+*.pyc
+
+# Generated outputs
+outputs/*
+!outputs/.gitkeep
+
+# Local videos and datasets
+videos/input/*
+datasets/edgevision/
+
+# Model checkpoints
+*.pt
