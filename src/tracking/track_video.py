@@ -17,7 +17,12 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.anpr.pipeline import ANPRPipeline
 from src.reporting.violation_report import ViolationReportWriter
-from src.tracking.association import Detection, associate_frame_detections
+from src.tracking.association import (
+    MOTORCYCLE_CLASSES,
+    RIDER_CLASSES,
+    Detection,
+    associate_frame_detections,
+)
 from src.tracking.overlay import OverlayItem, OverlayRenderer
 from src.utils.device import describe_device, resolve_device
 
@@ -48,6 +53,7 @@ class VideoProcessingConfig:
     sample_interval: int = 1
     report_csv_path: Path = DEFAULT_REPORT_CSV
     evidence_dir: Optional[Path] = None
+    show: bool = False
 
 
 @dataclass(frozen=True)
@@ -253,7 +259,7 @@ def process_video(
                     )
 
             for det in detections:
-                if det.class_name in ("BikeWithRider", "Motorcycle", "Rider"):
+                if det.class_name in MOTORCYCLE_CLASSES or det.class_name in RIDER_CLASSES:
                     continue
                 is_ambig = det.bbox in ambiguous_nh_boxes
                 overlay_items.append(
@@ -298,9 +304,16 @@ def process_video(
 
             writer.write(frame)
             frames_processed += 1
+
+            if config.show:
+                cv2.imshow("Motorcycle Helmet Detection & Tracking", frame)
+                if (cv2.waitKey(1) & 0xFF) in (ord("q"), 27):
+                    break
     finally:
         cap.release()
         writer.release()
+        if config.show:
+            cv2.destroyAllWindows()
 
     if frames_processed == 0:
         if output_path.exists():
@@ -375,6 +388,11 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Directory to save verification frame JPEGs (defaults next to --report-csv).",
     )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="Display annotated video frames in a live preview window while processing.",
+    )
     return parser.parse_args()
 
 
@@ -397,6 +415,7 @@ def main() -> None:
         sample_interval=args.sample_interval,
         report_csv_path=args.report_csv,
         evidence_dir=args.evidence_dir,
+        show=args.show,
     )
     summary = process_video(config)
     print(f"Device used: {describe_device(summary.device_used)}")

@@ -7,7 +7,7 @@ from typing import Optional, Sequence, Tuple
 
 BBox = Tuple[int, int, int, int]
 
-MOTORCYCLE_CLASSES = frozenset({"BikeWithRider", "Motorcycle"})
+MOTORCYCLE_CLASSES = frozenset({"BikeWithRider", "Motorcycle", "motorcycle"})
 RIDER_CLASSES = frozenset({"Rider"})
 HELMET_CLASSES = frozenset({"Helmet"})
 NO_HELMET_CLASSES = frozenset({"NoHelmet"})

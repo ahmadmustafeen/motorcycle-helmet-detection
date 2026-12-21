@@ -15,6 +15,7 @@ import numpy as np
 DEFAULT_CLASS_COLORS: dict[str, Tuple[int, int, int]] = {
     "BikeWithRider": (230, 230, 230),
     "Motorcycle": (230, 230, 230),
+    "motorcycle": (230, 230, 230),
     "Rider": (210, 215, 220),
     "NoHelmet": (110, 110, 255),
     "Helmet": (120, 245, 120),
