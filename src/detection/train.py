@@ -55,7 +55,7 @@ def main() -> None:
         imgsz=args.imgsz,
         batch=args.batch,
         device=device,
-        project=str(args.project),
+        project=str(args.project.resolve()),
         name=args.name,
         patience=10,
         plots=True,

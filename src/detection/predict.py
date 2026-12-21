@@ -57,7 +57,7 @@ def main() -> None:
         conf=args.conf,
         device=device,
         save=True,
-        project=str(args.project),
+        project=str(args.project.resolve()),
         name=args.name,
     )
     print("Predictions saved!")
