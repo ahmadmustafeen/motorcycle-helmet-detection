@@ -240,4 +240,4 @@ The following evaluations could **not** be executed in this workspace because th
 
 ## License
 
-The upstream repository (`ahmadmustafeen/motorcycle-helmet-detection`) currently contains no `LICENSE` file. Contributions are provided for maintainer review pending explicit repository licensing terms. Separately, review the license terms of Ultralytics YOLO11, EasyOCR, the EdgeVision dataset, and any third-party license-plate weights before deployment.
+This project is licensed under the [MIT License](LICENSE). Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md). Separately, review the license terms of Ultralytics YOLO11, EasyOCR, the EdgeVision dataset, and any third-party license-plate weights before deployment.
